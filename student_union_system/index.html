@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>宿迁幼儿师范高等专科学校健康服务与管理学院
+  学生会综合管理系统</title>
+  <style>
+    /* =============== 全局样式 =============== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+    :root {
+      --primary: #3498db;
+      --primary-dark: #2980b9;
+      --danger: #e74c3c;
+      --danger-dark: #c0392b;
+      --light-bg: #f8f9fa;
+      --border: #eaeaea;
+      --text: #333;
+      --text-light: #666;
+    }
+    body {
+      background-color: #f5f7fb;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* =============== 头部 =============== */
+    header {
+      background: linear-gradient(135deg, #1a2530, #2c3e50);
+      color: white;
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.2rem;
+    }
+    nav a {
+      color: #ecf0f1;
+      text-decoration: none;
+      padding: 0.5rem 0.8rem;
+      border-radius: 6px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    nav a:hover, nav a.active {
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* =============== 主体内容 =============== */
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+    section {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      display: none;
+    }
+    section.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h2 {
+      margin-bottom: 1.5rem;
+      color: #2c3e50;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--primary);
+      font-size: 1.6rem;
+    }
+
+    /* =============== 表单样式 =============== */
+    .form-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-btn {
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      min-width: 180px;
+    }
+    .form-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .form-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* =============== 表格样式 =============== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    th, td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background-color: var(--light-bg);
+      color: #2c3e50;
+      font-weight: 600;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr:hover {
+      background-color: #f9fbfd;
+    }
+    .btn {
+      padding: 0.4rem 0.8rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-right: 0.4rem;
+    }
+    .btn-delete {
+      background: var(--danger);
+      color: white;
+    }
+    .btn-delete:hover {
+      background: var(--danger-dark);
+    }
+
+    /* =============== 通知列表 =============== */
+    .notice-item {
+      padding: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .notice-item:last-child {
+      border-bottom: none;
+    }
+    .notice-title {
+      font-size: 1.2rem;
+      color: #2c3e50;
+      margin-bottom: 0.4rem;
+    }
+    .notice-date {
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+
+    /* =============== 统计卡片 =============== */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .stat-card {
+      background: var(--light-bg);
+      padding: 1.5rem;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin: 0.5rem 0;
+    }
+
+    /* =============== 联系信息 =============== */
+    .contact-info p {
+      margin: 0.8rem 0;
+      font-size: 1.05rem;
+    }
+    .contact-info strong {
+      color: #2c3e50;
+    }
+
+    /* =============== 空状态 =============== */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-light);
+    }
+
+    /* =============== 响应式 =============== */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .form-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .form-group input,
+      .form-group select,
+      .form-btn {
+        min-width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 头部导航 -->
+  <header>
+    <div class="header-content">
+      <h1>🎓 学生会综合管理系统</h1>
+      <nav>
+        <ul>
+          <li><a href="#" class="nav-link active" data-page="home">首页</a></li>
+          <li><a href="#" class="nav-link" data-page="members">成员管理</a></li>
+          <li><a href="#" class="nav-link" data-page="events">活动管理</a></li>
+          <li><a href="#" class="nav-link" data-page="notices">通知公告</a></li>
+          <li><a href="#" class="nav-link" data-page="stats">数据统计</a></li>
+          <li><a href="#" class="nav-link" data-page="contact">联系我们</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主体内容 -->
+  <main>
+    <!-- 首页 -->
+    <section id="home" class="active">
+      <h2>欢迎使用学生会管理系统</h2>
+      <p>本系统支持成员信息管理、活动安排、通知发布等功能，所有数据保存在您的浏览器中，安全可靠。</p>
+      <p>点击上方导航栏切换功能模块，开始高效管理工作吧！</p>
+    </section>
+
+    <!-- 成员管理 -->
+    <section id="members">
+      <h2>👥 成员管理</h2>
+      <div class="form-group">
+        <input type="text" id="memberName" placeholder="姓名（必填）" required />
+        <input type="text" id="memberPosition" placeholder="职位（如：主席、部长）" required />
+        <input type="email" id="memberEmail" placeholder="邮箱（可选）" />
+        <button class="form-btn" onclick="addMember()">添加成员</button>
+      </div>
+      <table id="memberTable">
+        <thead>
+          <tr>
+            <th>姓名</th>
+            <th>职位</th>
+            <th>邮箱</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- 活动管理 -->
+    <section id="events">
+      <h2>📅 活动管理</h2>
+      <div class="form-group">
+        <input type="text" id="eventName" placeholder="活动名称（必填）" required />
+        <input type="date" id="eventDate" required />
+        <select id="eventType">
+          <option value="">-- 选择类型 --</option>
+          <option value="学术讲座">学术讲座</option>
+          <option value="文艺演出">文艺演出</option>
+          <option value="志愿服务">志愿服务</option>
+          <option value="体育竞赛">体育竞赛</option>
+          <option value="其他">其他</option>
+        </select>
+        <button class="form-btn" onclick="addEvent()">添加活动</button>
+      </div>
+      <table id="eventTable">
+        <thead>
+          <tr>
+            <th>活动名称</th>
+            <th>日期</th>
+            <th>类型</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- 通知公告 -->
+    <section id="notices">
+      <h2>📢 通知公告</h2>
+      <div class="form-group">
+        <input type="text" id="noticeTitle" placeholder="通知标题（必填）" required style="flex: 2;" />
+        <input type="date" id="noticeDate" required />
+        <button class="form-btn" onclick="addNotice()">发布公告</button>
+      </div>
+      <div id="noticeList"></div>
+    </section>
+
+    <!-- 数据统计 -->
+    <section id="stats">
+      <h2>📊 数据统计</h2>
+      <div class="stats">
+        <div class="stat-card">
+          <div>成员总数</div>
+          <div class="stat-number" id="totalMembers">0</div>
+        </div>
+        <div class="stat-card">
+          <div>活动总数</div>
+          <div class="stat-number" id="totalEvents">0</div>
+        </div>
+        <div class="stat-card">
+          <div>通知总数</div>
+          <div class="stat-number" id="totalNotices">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact">
+      <h2>📞 联系我们</h2>
+      <div class="contact-info">
+        <p><strong>办公地址：</strong>XX大学学生活动中心 301 室</p>
+        <p><strong>联系电话：</strong>123-4567-8901</p>
+        <p><strong>电子邮箱：</strong>studentunion@university.edu.cn</p>
+        <p><strong>办公时间：</strong>周一至周五 9:00 - 17:00</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ========== 数据存储 ==========
+    let members = JSON.parse(localStorage.getItem('stu_members')) || [];
+    let events = JSON.parse(localStorage.getItem('stu_events')) || [];
+    let notices = JSON.parse(localStorage.getItem('stu_notices')) || [];
+
+    // ========== 页面切换 ==========
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+        const page = this.getAttribute('data-page');
+        document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+        document.getElementById(page).classList.add('active');
+        if (page === 'stats') updateStats();
+      });
+    });
+
+    // ========== 成员管理 ==========
+    function addMember() {
+      const name = document.getElementById('memberName').value.trim();
+      const position = document.getElementById('memberPosition').value.trim();
+      const email = document.getElementById('memberEmail').value.trim();
+
+      if (!name || !position) {
+        alert('请填写姓名和职位！');
+        return;
+      }
+
+      members.push({ name, position, email });
+      localStorage.setItem('stu_members', JSON.stringify(members));
+      renderMembers();
+      document.getElementById('memberName').value = '';
+      document.getElementById('memberPosition').value = '';
+      document.getElementById('memberEmail').value = '';
+    }
+
+    function deleteMember(index) {
+      if (confirm('确定要删除该成员吗？')) {
+        members.splice(index, 1);
+        localStorage.setItem('stu_members', JSON.stringify(members));
+        renderMembers();
+      }
+    }
+
+    function renderMembers() {
+      const tbody = document.querySelector('#memberTable tbody');
+      if (members.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-state">暂无成员信息</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = members.map((m, i) => `
+        <tr>
+          <td>${m.name}</td>
+          <td>${m.position}</td>
+          <td>${m.email || '—'}</td>
+          <td><button class="btn btn-delete" onclick="deleteMember(${i})">删除</button></td>
+        </tr>
+      `).join('');
+    }
+
+    // ========== 活动管理 ==========
+    function addEvent() {
+      const name = document.getElementById('eventName').value.trim();
+      const date = document.getElementById('eventDate').value;
+      const type = document.getElementById('eventType').value;
+
+      if (!name || !date || !type) {
+        alert('请填写完整活动信息！');
+        return;
+      }
+
+      events.push({ name, date, type });
+      localStorage.setItem('stu_events', JSON.stringify(events));
+      renderEvents();
+      document.getElementById('eventName').value = '';
+      document.getElementById('eventDate').value = '';
+      document.getElementById('eventType').value = '';
+    }
+
+    function deleteEvent(index) {
+      if (confirm('确定要删除该活动吗？')) {
+        events.splice(index, 1);
+        localStorage.setItem('stu_events', JSON.stringify(events));
+        renderEvents();
+      }
+    }
+
+    function renderEvents() {
+      const tbody = document.querySelector('#eventTable tbody');
+      if (events.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-state">暂无活动信息</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = events.map((e, i) => `
+        <tr>
+          <td>${e.name}</td>
+          <td>${e.date}</td>
+          <td>${e.type}</td>
+          <td><button class="btn btn-delete" onclick="deleteEvent(${i})">删除</button></td>
+        </tr>
+      `).join('');
+    }
+
+    // ========== 通知公告 ==========
+    function addNotice() {
+      const title = document.getElementById('noticeTitle').value.trim();
+      const date = document.getElementById('noticeDate').value;
+
+      if (!title || !date) {
+        alert('请填写通知标题和日期！');
+        return;
+      }
+
+      notices.push({ title, date });
+      localStorage.setItem('stu_notices', JSON.stringify(notices));
+      renderNotices();
+      document.getElementById('noticeTitle').value = '';
+      document.getElementById('noticeDate').value = '';
+    }
+
+    function renderNotices() {
+      const list = document.getElementById('noticeList');
+      if (notices.length === 0) {
+        list.innerHTML = '<div class="empty-state">暂无通知公告</div>';
+        return;
+      }
+      // 最新通知在最上面
+      const reversed = [...notices].reverse();
+      list.innerHTML = reversed.map(n => `
+        <div class="notice-item">
+          <div class="notice-title">${n.title}</div>
+          <div class="notice-date">发布日期：${n.date}</div>
+        </div>
+      `).join('');
+    }
+
+    // ========== 数据统计 ==========
+    function updateStats() {
+      document.getElementById('totalMembers').textContent = members.length;
+      document.getElementById('totalEvents').textContent = events.length;
+      document.getElementById('totalNotices').textContent = notices.length;
+    }
+
+    // ========== 初始化 ==========
+    renderMembers();
+    renderEvents();
+    renderNotices();
+    updateStats();
+  </script>
+</body>
+</html>
